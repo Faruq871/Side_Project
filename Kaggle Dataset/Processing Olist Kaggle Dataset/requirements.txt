@@ -1,0 +1,8 @@
+kagglehub[pandas-datasets]
+pandas
+numpy
+matplotlib
+seaborn
+scipy
+statsmodels
+scikit-learn
