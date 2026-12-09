@@ -56,7 +56,7 @@ Each project has its own dependencies and installation instructions.
 Navigate to the desired project directory:
 
 ```bash
-cd Abalone
+cd Abalone #example
 ```
 
 Create and activate a virtual environment:
