@@ -1,0 +1,141 @@
+# Weather and Climate Time Series
+
+A multivariate weather-forecasting project using the **Jena Climate dataset (2009–2016)**. The project studies meteorological patterns and predicts air temperature six hours ahead from recent weather observations.
+
+## Dataset
+
+The dataset contains approximately 420,551 observations collected at ten-minute intervals by the weather station at the Max Planck Institute for Biogeochemistry in Jena, Germany. It contains a timestamp and 14 meteorological measurements, including air temperature, pressure, humidity, vapor pressure, air density, wind speed, and wind direction.
+
+- **Observation interval:** 10 minutes in the original CSV.
+- **Analysis frequency:** Hourly. The script aggregates the ten-minute measurements into hourly means to make the forecasting experiment easier to run and reproduce.
+- **Forecast target:** `T (degC)`.
+- **Default forecast horizon:** 6 hours ahead.
+- **Primary source for this prepared 2009–2016 CSV:** [Jena Climate CSV archive](https://storage.googleapis.com/tensorflow/tf-keras-datasets/jena_climate_2009_2016.csv.zip).
+- **Station information and current/archived station data:** [Max Planck Institute for Biogeochemistry — Weather Data](https://weather.bgc-jena.mpg.de/weather_data.html).
+
+The prepared 2009–2016 CSV is distributed through the public Keras dataset archive. The Max Planck website documents the originating weather station and provides its own station-data downloads; those current downloads should not be assumed to be byte-for-byte identical to the prepared CSV used here. The station website states CC BY 4.0 terms for its listed downloads. Check the applicable terms and attribution requirements before redistributing downloaded data.
+
+## Project objectives
+
+1. Inspect the data, timestamp coverage, missing observations, and basic meteorological statistics.
+2. Aggregate the ten-minute records to hourly observations and handle short gaps without filling long missing intervals indiscriminately.
+3. Explore daily and annual temperature patterns and relationships among weather variables.
+4. Apply an Augmented Dickey–Fuller test to the daily mean temperature series and perform an annual STL decomposition.
+5. Build a leakage-aware, chronological forecasting experiment for air temperature six hours ahead.
+6. Compare persistence and daily seasonal-naive baselines with Ridge Regression and Histogram-based Gradient Boosting.
+7. Select a model using validation RMSE and report final test metrics on a later, untouched time period.
+
+## Methods
+
+### Data preparation
+
+- Parse the `Date Time` column and sort observations chronologically.
+- Convert numeric fields to numeric values and remove duplicate timestamps.
+- Represent wind direction using sine and cosine components before hourly aggregation. This avoids treating directions near 0° and 360° as far apart.
+- Treat negative wind-speed readings as invalid, then aggregate to hourly means.
+- Interpolate only short internal gaps (up to three hourly observations); remaining incomplete rows are excluded from supervised modeling.
+
+### Forecasting setup
+
+At each hourly forecast origin, the model uses current and lagged weather variables to estimate air temperature at a future timestamp. The default horizon is six hours. Lagged features are built from information available at the forecast origin only.
+
+The timeline is divided chronologically into 70% training, 15% validation, and 15% testing. Splits are assigned using the **target timestamp**, so training labels do not cross into the validation period. Model selection uses validation RMSE. Machine-learning models are then refitted on the combined training and validation periods before the final test evaluation.
+
+The comparison includes:
+
+- **Persistence:** the current temperature is used as the forecast.
+- **Daily seasonal naive:** the temperature from the previous day at the same target hour is used as the forecast.
+- **Ridge Regression:** a standardized linear model using lagged weather and calendar features.
+- **HistGradientBoostingRegressor:** a nonlinear tree-based model.
+
+Metrics: MAE, RMSE, and R². MAPE is intentionally omitted because Celsius temperatures can be zero or close to zero, making percentage errors unstable or misleading.
+
+## Project structure
+
+```text
+09. Weather-and-Climate/
+├── README.md
+├── main.py
+├── requirements.txt
+├── .gitignore
+├── data/
+│   └── raw/
+│       ├── jena_climate_2009_2016.csv.zip
+│       └── jena_climate_2009_2016.csv
+└── outputs/
+    ├── figures/
+    ├── data_quality_report.csv
+    ├── raw_missing_fraction.csv
+    ├── descriptive_statistics.csv
+    ├── monthly_temperature_profile.csv
+    ├── correlation_matrix.csv
+    ├── adf_test.csv
+    ├── stl_daily_decomposition.csv
+    ├── model_metrics.csv
+    ├── forecast_predictions.csv
+    ├── feature_columns.json
+    ├── run_summary.json
+    └── best_model.joblib  # created only when a fitted ML model is selected
+```
+
+The `data/` and `outputs/` contents are generated by the script and are not committed by default.
+
+## Installation
+
+Python 3.10 or later is recommended.
+
+```bash
+pip install -r requirements.txt
+```
+
+## Usage
+
+Run the default six-hour-ahead experiment:
+
+```bash
+python main.py
+```
+
+Change the forecast horizon (1–24 hours):
+
+```bash
+python main.py --horizon-hours 12
+```
+
+Re-download the dataset:
+
+```bash
+python main.py --refresh
+```
+
+Run a faster experiment with fewer boosting iterations:
+
+```bash
+python main.py --quick
+```
+
+Use custom directories:
+
+```bash
+python main.py --data-dir ./data --output-dir ./outputs
+```
+
+## Outputs
+
+The script writes dataset diagnostics, descriptive statistics, monthly temperature profiles, a correlation matrix, an ADF result, daily STL components, validation/test metrics, and timestamped test forecasts. Figures include the temperature history, monthly temperature profile, correlation heatmap, STL decomposition, and a short test-period forecast comparison.
+
+If an ML model has the lowest validation RMSE, it is refitted on training plus validation data, saved as `best_model.joblib`, and its feature names are saved in `feature_columns.json`. If a simple baseline wins validation, the script records that result and does not save a misleading fitted-model artifact.
+
+## Reproducibility and limitations
+
+- The supplied dataset is a historical station record, not a global gridded climate product or an operational weather forecast feed.
+- Hourly aggregation changes the original ten-minute sampling frequency. Results from this project should not be compared directly with ten-minute benchmark results without matching the aggregation and forecast horizon.
+- Wind-direction components are averaged separately; they are suitable as circular predictors but should not be interpreted as an exact vector-wind reconstruction.
+- The experiment predicts one variable at a fixed lead time. It is not a probabilistic forecast and does not estimate uncertainty intervals.
+- Forecast performance depends on the chronological split, selected features, and historical period. A low test error does not establish physical causality or climate-model skill.
+
+## References
+
+- [Max Planck Institute for Biogeochemistry — Weather Data](https://weather.bgc-jena.mpg.de/weather_data.html)
+- [Jena Climate 2009–2016 CSV archive](https://storage.googleapis.com/tensorflow/tf-keras-datasets/jena_climate_2009_2016.csv.zip)
+- Chollet, F. *Deep Learning with Python*, chapter on time-series forecasting (Jena weather-station dataset example).
