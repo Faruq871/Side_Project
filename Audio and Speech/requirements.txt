@@ -1,0 +1,12 @@
+# Category dependencies. Some frameworks may need separate, hardware-specific installation.
+numpy
+pandas
+jupyterlab
+ipykernel
+librosa
+torchaudio
+speechbrain
+faster-whisper
+soundfile
+
+# Torchaudio must match the installed PyTorch version.
