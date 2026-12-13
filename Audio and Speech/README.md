@@ -1,4 +1,4 @@
-# Audio & Speech AI
+# Audio & Speech
 
 Audio signal analysis, speech feature extraction, speaker representations, and automatic speech recognition.
 
@@ -23,7 +23,7 @@ This repository is part of a broader Python Library Reference collection. It foc
 ## Repository structure
 
 ```text
-Audio-and-Speech-AI/
+Audio-and-Speech/
 ├── README.md
 ├── requirements.txt
 ├── LICENSE
