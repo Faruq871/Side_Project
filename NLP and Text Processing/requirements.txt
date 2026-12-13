@@ -1,0 +1,9 @@
+# Category dependencies. Some frameworks may need separate, hardware-specific installation.
+numpy
+pandas
+jupyterlab
+ipykernel
+nltk
+spacy
+gensim
+sentence-transformers
