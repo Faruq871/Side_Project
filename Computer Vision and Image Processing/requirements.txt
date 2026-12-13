@@ -1,0 +1,12 @@
+# Category dependencies. Some frameworks may need separate, hardware-specific installation.
+numpy
+pandas
+jupyterlab
+ipykernel
+opencv-python
+scikit-image
+pillow
+torch
+torchvision
+
+# Torch and Torchvision builds must be compatible. Use the official PyTorch selector for CUDA-specific installs.
