@@ -1,0 +1,12 @@
+# Category dependencies. Some frameworks may need separate, hardware-specific installation.
+numpy
+pandas
+jupyterlab
+ipykernel
+transformers
+peft
+trl
+langchain
+datasets
+accelerate
+torch
