@@ -1,0 +1,11 @@
+# Category dependencies. Some frameworks may need separate, hardware-specific installation.
+numpy
+pandas
+jupyterlab
+ipykernel
+torch
+tensorflow
+keras
+jax
+
+# Note: this installs multiple large frameworks. For routine work, install only the backend you need.
