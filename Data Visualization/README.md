@@ -2,7 +2,7 @@
 
 A practical reference for major Python visualization libraries. Each library is documented in a separate Jupyter notebook, with executable examples built around datasets supplied by Python packages.
 
-## Libraries and Datasets
+## Libraries
 
 | Library | Main purpose | Dataset | Dataset source |
 |---|---|---|---|
