@@ -2,27 +2,6 @@
 
 A practical reference for major Python visualization libraries. Each library is documented in a separate Jupyter notebook, with executable examples built around datasets supplied by Python packages.
 
-## Repository Structure
-
-```text
-Python-Visualization-Reference/
-├── README.md
-├── requirements.txt
-├── LICENSE
-├── .gitignore
-└── code/
-    ├── matplotlib.ipynb
-    ├── seaborn.ipynb
-    ├── plotly.ipynb
-    ├── altair.ipynb
-    ├── bokeh.ipynb
-    ├── geopandas.ipynb
-    ├── folium.ipynb
-    ├── networkx.ipynb
-    ├── holoviews.ipynb
-    └── pyvista.ipynb
-```
-
 ## Libraries and Datasets
 
 | Library | Main purpose | Dataset | Dataset source |
