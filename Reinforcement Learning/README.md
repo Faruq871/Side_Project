@@ -1,6 +1,6 @@
-# Scientific Computing & Numerical Methods
+# Reinforcement Learning
 
-Numerical foundations for scientific Python, mathematical modeling, and high-performance computation.
+Environment APIs, policy learning, evaluation, and hyperparameter optimization.
 
 This repository is part of a broader Python Library Reference collection. It focuses on this domain and keeps each library in its own Jupyter notebook.
 
@@ -8,31 +8,29 @@ This repository is part of a broader Python Library Reference collection. It foc
 
 | Library | Notebook | Main focus |
 |---|---|---|
-| NumPy | [`numpy.ipynb`](code/numpy.ipynb) | Numerical computing with n-dimensional arrays, vectorization, broadcasting, linear algebra, random simulation, and memory-aware operations |
-| SciPy | [`scipy.ipynb`](code/scipy.ipynb) | Scientific algorithms for optimization, integration, statistics, signal processing, sparse matrices, and numerical linear algebra |
-| SymPy | [`sympy.ipynb`](code/sympy.ipynb) | Symbolic mathematics: exact algebra, calculus, equation solving, symbolic matrices, series expansions, and numerical code generation |
-| Numba | [`numba.ipynb`](code/numba.ipynb) | JIT compilation for numerical Python functions, loops, array kernels, parallel execution, and profiling-oriented optimization |
+| Gymnasium | [`gymnasium.ipynb`](code/gymnasium.ipynb) | A standard API for reinforcement-learning environments, observations, actions, rewards, episode termination, wrappers, and custom environments |
+| Stable-Baselines3 | [`stable-baselines3.ipynb`](code/stable-baselines3.ipynb) | Reliable PyTorch implementations of reinforcement-learning algorithms with a Gymnasium-compatible environment API, callbacks, evaluation, and model persistence |
+| Optuna | [`optuna.ipynb`](code/optuna.ipynb) | Hyperparameter optimization with define-by-run search spaces, samplers, pruning, study persistence, and experiment analysis |
 
 ## Topics covered
 
-- N-dimensional arrays and broadcasting
-- Numerical algorithms and optimization
-- Symbolic algebra and calculus
-- JIT compilation and numerical kernels
+- Environment APIs and observation/action spaces
+- Policy learning and evaluation
+- Hyperparameter search and samplers
+- Pruning and experiment persistence
 
 ## Repository structure
 
 ```text
-Scientific-Computing-and-Numerical-Methods/
+Reinforcement-Learning/
 ├── README.md
 ├── requirements.txt
 ├── LICENSE
 ├── .gitignore
 └── code/
-    ├── numpy.ipynb
-    ├── scipy.ipynb
-    ├── sympy.ipynb
-    └── numba.ipynb
+    ├── gymnasium.ipynb
+    ├── stable-baselines3.ipynb
+    └── optuna.ipynb
 ```
 
 ## Installation
@@ -52,6 +50,9 @@ Open the notebooks:
 ```bash
 jupyter lab
 ```
+
+## Installation notes
+The Stable-Baselines3 notebook runs a short training example for API orientation, not a performance benchmark. Optuna is used for hyperparameter and experiment optimization. Rendering environments may require additional system packages.
 
 ## Datasets and reproducibility
 

@@ -1,4 +1,4 @@
-# Statistical Analysis & Bayesian Modeling
+# Statistical Analysis 
 
 Statistical inference, regression, probabilistic programming, posterior analysis, and experimental analysis.
 
@@ -23,7 +23,7 @@ This repository is part of a broader Python Library Reference collection. It foc
 ## Repository structure
 
 ```text
-Statistical-Analysis-and-Bayesian-Modeling/
+Statistical-Analysis/
 ├── README.md
 ├── requirements.txt
 ├── LICENSE
