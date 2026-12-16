@@ -1,8 +1,0 @@
-pandas
-numpy
-matplotlib
-seaborn
-scikit-learn
-ucimlrepo
-openpyxl
-joblib
