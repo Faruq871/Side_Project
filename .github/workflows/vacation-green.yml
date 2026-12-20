@@ -1,0 +1,38 @@
+name: Vacation Contributions
+
+on:
+  schedule:
+    - cron: "0 13 * * *" # ~20:00 WIB (13:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check vacation window & commit
+        env:
+          START_DATE: "2026-12-20"
+          END_DATE: "2027-01-30"
+          GIT_EMAIL: "alfaruqdr@gmail.com"
+          GIT_NAME: "Faruq871"
+        run: |
+          TODAY=$(date -u +%F)
+          if [[ "$TODAY" < "$START_DATE" || "$TODAY" > "$END_DATE" ]]; then
+            echo "Outside vacation window ($TODAY). Skipping."
+            exit 0
+          fi
+
+          git config user.name "$GIT_NAME"
+          git config user.email "$GIT_EMAIL"
+
+          mkdir -p logs
+          echo "Vacation log: $TODAY" >> "logs/$TODAY.txt"
+
+          git add .
+          git commit -m "chore: vacation log $TODAY" || exit 0
+          git push
